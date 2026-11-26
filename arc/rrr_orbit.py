@@ -146,7 +146,21 @@ def main():
                 bad.append((M, N, H, r, lam_orbit, lam_aw))
     print(f"   {n} cells, {len(bad)} mismatches", bad[:5])
 
-    print("\n2. Repo's 14-cell anchor grid (M=10, N=5): gap = 2*lambda - rank(H)")
+    print("\n1b. Multiplicity: number of minimizing k vs Aoyagi's pole order theta")
+    print("    (Def 4 / Thm 4 of arXiv:2501.12747 at L = 2), same grid")
+    from aoyagi_compare import aoyagi
+    n, bad, two = 0, [], 0
+    for M, N, H in itertools.product(range(1, 10), repeat=3):
+        for r in range(0, min(M, N, H) + 1):
+            lam_orbit, _, _, ks = orbit_lambda(M, N, H, r)
+            lam_ao, theta = aoyagi((N, H, M), r)
+            n += 1
+            two += len(ks) == 2
+            if (lam_orbit, len(ks)) != (lam_ao, theta):
+                bad.append((M, N, H, r, lam_orbit, len(ks), lam_ao, theta))
+    print(f"    {n} cells, {two} with two minimizers, {len(bad)} mismatches", bad[:5])
+
+    print("\n2.Repo's 14-cell anchor grid (M=10, N=5): gap = 2*lambda - rank(H)")
     print("   H r0 | lambda | rank(H) | gap | (H-r0)(N-r0) | minimizing k")
     for H in [2, 3, 4, 5]:
         for r0 in range(1, min(5, H) + 1):

@@ -35,6 +35,25 @@ exponents 0 or p. With k = the number of exponents at p:
 - The codimension of every Smith class is confirmed by Jacobian rank of the jet scheme.
 - Smith form works the same over ℝ[[t]] and the minimizing arcs are real, so this is the
   real RLCT. ([`rrr_orbit.py`](rrr_orbit.py))
+- The multiplicity, i.e. the number of minimizing k, matches Aoyagi's pole order θ
+  (arXiv:2501.12747) on the same 2754 cells.
+- **Local λ at every true point** ([`rrr_local.py`](rrr_local.py)). Up to GL, a point
+  of {BA = M\*} is determined by a = rank A and b = rank B. Solving the equations for
+  coordinates reduces the fiber ideal near the point to the same variety of complexes
+  in smaller dimensions:
+
+      2λ(w) = NM − (N−b)(M−a) + min_k g(k; M−a, N−b, H−a−b+r0),
+
+  where the first term is the Hessian rank at w. Checked on 8,659 (cell, a, b) with
+  M, N, H ≤ 7, with 0 failures of each of:
+  - equality with Aoyagi–Watanabe at a = b = r0;
+  - the global λ is the minimum over the true set;
+  - monotonicity in (a, b);
+  - equality with the smallest codimension of the components through w.
+
+  At 280 random singular points, perturb-and-project also recovers 2λ(w). The formula
+  agrees with a candidate solution of the MAIS-O70 open problem (GitHub issue, Aug 2026,
+  by a different method), under our reading of its notation.
 
 ### 2. What the Hessian misses on RRR: tangent excess, not higher-order contact (verified) — 4f, 4g
 
@@ -178,6 +197,7 @@ not SGD on finite data; a fixed step budget; a linear model.
 | file | contents | runtime |
 |---|---|---|
 | [`rrr_orbit.py`](rrr_orbit.py) | §1: orbit count vs Aoyagi–Watanabe; Jacobian check of every stratum | seconds |
+| [`rrr_local.py`](rrr_local.py) | §1: local λ at every true point vs Aoyagi–Watanabe, components, and perturb-and-project | minutes |
 | [`step0_tangent_excess.py`](step0_tangent_excess.py) | §2: components of Z, Hessian rank by GD restarts and by perturb-and-project | ~6 min |
 | [`deep_linear_orbit.py`](deep_linear_orbit.py) | §3: PLR's integer program and series vs our count, depths 2-3; depth-3 strata check | ~15 s |
 | [`aoyagi_compare.py`](aoyagi_compare.py) | §3: Aoyagi's deep-linear formula vs PLR through depth 5 | ~1 s |
